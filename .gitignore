@@ -222,7 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# LaTeX
+# LaTeX and local report assets
+assets/
 main.tex
 *.aux
 *.out

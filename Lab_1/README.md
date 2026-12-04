@@ -17,7 +17,7 @@ Build foundational proficiency in creating, inspecting, transforming, filtering,
 | File | Description |
 | --- | --- |
 | [`Lab_1.ipynb`](Lab_1.ipynb) | Jupyter Notebook containing all NumPy and Pandas exercises and outputs |
-| [`main.pdf`](main.pdf) | Compiled LaTeX lab report (PDF) |
+| [`Lab_Report_01_NumPy_and_Pandas.pdf`](Lab_Report_01_NumPy_and_Pandas.pdf) | Compiled Lab Report 01 (PDF) |
 | [`README.md`](README.md) | Documentation and summary of Lab 1 |
 
 ---

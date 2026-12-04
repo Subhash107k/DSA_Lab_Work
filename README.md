@@ -39,7 +39,7 @@ Topics covered:
 - Pandas `Series` and `DataFrame` creation, inspection, indexing (`iloc`, `loc`), filtering, sorting, and pass/fail classification with `np.where`.
 - Missing value detection (`isna().sum()`) and imputation concepts (`fillna`).
 
-**Folder:** [`Lab_1/`](Lab_1/) | **Documentation:** [`Lab_1/README.md`](Lab_1/README.md) | **Notebook:** [`Lab_1/Lab_1.ipynb`](Lab_1/Lab_1.ipynb)
+**Folder:** [`Lab_1/`](Lab_1/) | **Documentation:** [`Lab_1/README.md`](Lab_1/README.md) | **Notebook:** [`Lab_1/Lab_1.ipynb`](Lab_1/Lab_1.ipynb) | **Report:** [`Lab_Report_01_NumPy_and_Pandas.pdf`](Lab_1/Lab_Report_01_NumPy_and_Pandas.pdf)
 
 ### Lab 2 – Data Visualization and Student Results Analysis
 
@@ -53,7 +53,7 @@ Topics covered:
 - Identifying highest (`Sita`, `90.00`) and lowest (`Mohan`, `58.33`) average scores using `idxmax()` and `idxmin()`.
 - Visualizing student performance, subject averages, and score distributions.
 
-**Folder:** [`Lab_2/`](Lab_2/) | **Documentation:** [`Lab_2/README.md`](Lab_2/README.md) | **Notebook:** [`Lab_2/Lab_2.ipynb`](Lab_2/Lab_2.ipynb)
+**Folder:** [`Lab_2/`](Lab_2/) | **Documentation:** [`Lab_2/README.md`](Lab_2/README.md) | **Notebook:** [`Lab_2/Lab_2.ipynb`](Lab_2/Lab_2.ipynb) | **Report:** [`Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf`](Lab_2/Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf)
 
 ---
 
@@ -139,16 +139,14 @@ Upload the `.ipynb` files to [Google Colab](https://colab.research.google.com/) 
 ```text
 DSA_Lab_Work/
 │
-├── assets/
-│   └── college_logo.png
 ├── Lab_1/
 │   ├── Lab_1.ipynb
-│   ├── main.pdf
+│   ├── Lab_Report_01_NumPy_and_Pandas.pdf
 │   └── README.md
 ├── Lab_2/
 │   ├── Lab_2.ipynb
+│   ├── Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf
 │   ├── figure.png
-│   ├── main.pdf
 │   └── README.md
 ├── README.md
 ├── LICENSE

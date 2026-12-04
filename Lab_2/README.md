@@ -18,7 +18,7 @@ Learn how to create and customize common statistical charts using Matplotlib, ex
 | --- | --- |
 | [`Lab_2.ipynb`](Lab_2.ipynb) | Jupyter Notebook containing Matplotlib visualization exercises and student performance analysis |
 | [`figure.png`](figure.png) | Exported high-resolution (300 DPI) subject-wise marks pie chart |
-| [`main.pdf`](main.pdf) | Compiled Lab Report No. 02 (PDF) with objectives, theory, source code, outputs, and conclusion |
+| [`Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf`](Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf) | Compiled Lab Report 02 (PDF) with objectives, theory, source code, outputs, and conclusion |
 | [`README.md`](README.md) | Documentation and summary of Lab 2 |
 
 ---
@@ -87,7 +87,7 @@ Exported from [`Lab_2.ipynb`](Lab_2.ipynb) (`300 DPI`):
 | **Matplotlib** | Line, bar, histogram, scatter, and pie charts; saving high-DPI PNG figures |
 | **Pandas** | Student marks DataFrame creation, aggregations, sorting, and quick bar plotting |
 | **NumPy** | Conditional pass/fail classification using `np.where()` |
-| **LaTeX** | Academic lab report formatting compiled to [`main.pdf`](main.pdf) |
+| **LaTeX** | Academic lab report formatting compiled to [`Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf`](Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf) |
 
 ---
 
