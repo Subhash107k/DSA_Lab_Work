@@ -34,30 +34,26 @@ The repository will be updated as I complete additional laboratory exercises and
 
 Topics covered:
 
-- Introduction to NumPy arrays.
-- Array creation and manipulation.
-- NumPy array operations.
-- Introduction to Pandas Series and DataFrames.
-- Data selection, filtering, and sorting.
-- Exploring and summarizing student marks data.
+- NumPy array creation (`array`, `zeros`, `ones`, `arange`, `linspace`, `eye`) and attributes (`ndim`, `shape`, `size`, `dtype`).
+- Vectorized operations, boolean masking, descriptive statistics, reshaping, axis-wise sums, linear algebra (`@`, `.T`, `det`, `inv`), and seeded random generation.
+- Pandas `Series` and `DataFrame` creation, inspection, indexing (`iloc`, `loc`), filtering, sorting, and pass/fail classification with `np.where`.
+- Missing value detection (`isna().sum()`) and imputation concepts (`fillna`).
 
-**Notebook:** [`Lab_1.ipynb`](Lab_1.ipynb)
+**Folder:** [`Lab_1/`](Lab_1/) | **Documentation:** [`Lab_1/README.md`](Lab_1/README.md) | **Notebook:** [`Lab_1/Lab_1.ipynb`](Lab_1/Lab_1.ipynb)
 
 ### Lab 2 – Data Visualization and Student Results Analysis
 
-**Objective:** Learn data visualization and perform basic analytical operations on student results.
+**Objective:** Learn data visualization and perform analytical operations on multi-subject student results.
 
 Topics covered:
 
-- Introduction to Matplotlib.
-- Creating histograms and pie charts.
-- Visual comparison of student marks.
-- Calculating total marks and average scores.
-- Determining student pass/fail results.
-- Identifying highest and lowest average scores.
-- Interpreting analytical results through visualizations.
+- Core Matplotlib charts: line plots, bar charts, histograms, scatter plots, and pie charts.
+- Exporting high-resolution figures (`300 DPI` pie chart saved to [`Lab_2/figure.png`](Lab_2/figure.png)).
+- Computing student total marks, average scores, subject-wise means, overall class average (`73.75`), and pass/fail results.
+- Identifying highest (`Sita`, `90.00`) and lowest (`Mohan`, `58.33`) average scores using `idxmax()` and `idxmin()`.
+- Visualizing student performance, subject averages, and score distributions.
 
-**Notebook:** [`Lab_2.ipynb`](Lab_2.ipynb)
+**Folder:** [`Lab_2/`](Lab_2/) | **Documentation:** [`Lab_2/README.md`](Lab_2/README.md) | **Notebook:** [`Lab_2/Lab_2.ipynb`](Lab_2/Lab_2.ipynb)
 
 ---
 
@@ -71,6 +67,7 @@ Topics covered:
 | Matplotlib       | Data visualization                       |
 | Jupyter Notebook | Interactive coding and experimentation   |
 | Google Colab     | Cloud-based notebook execution           |
+| LaTeX            | Formatted academic lab reports (`main.tex`) |
 
 ---
 
@@ -97,13 +94,13 @@ Make sure Python 3.x and pip are installed on your system.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Subhash107k/DSA_Lab_work.git
+git clone https://github.com/Subhash107k/DSA_Lab_Work.git
 ```
 
 ### 2. Navigate to the project directory
 
 ```bash
-cd DSA_Lab_work
+cd DSA_Lab_Work
 ```
 
 ### 3. Install the required libraries
@@ -140,10 +137,19 @@ Upload the `.ipynb` files to [Google Colab](https://colab.research.google.com/) 
 ## 📂 Repository Structure
 
 ```text
-DSA_Lab_work/
+DSA_Lab_Work/
 │
-├── Lab_1.ipynb
-├── Lab_2.ipynb
+├── assets/
+│   └── college_logo.png
+├── Lab_1/
+│   ├── Lab_1.ipynb
+│   ├── main.pdf
+│   └── README.md
+├── Lab_2/
+│   ├── Lab_2.ipynb
+│   ├── figure.png
+│   ├── main.pdf
+│   └── README.md
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -156,7 +162,7 @@ DSA_Lab_work/
 **Subhash**
 
 - GitHub: [@Subhash107k](https://github.com/Subhash107k)
-- Repository: [DSA_Lab_work](https://github.com/Subhash107k/DSA_Lab_work)
+- Repository: [DSA_Lab_Work](https://github.com/Subhash107k/DSA_Lab_Work)
 
 ---
 
