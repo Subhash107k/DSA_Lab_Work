@@ -2,9 +2,7 @@
 
 A hands-on collection of **Data Science and Data Analytics laboratory exercises** using Python. This repository documents my practical learning journey through data manipulation, numerical computing, data visualization, statistical analysis, and real-world problem-solving.
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Python-3.x-blue?logo=python&logoColor=white](https://img.shields.io/badge/Python-3.x-blue?logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/NumPy-Computing-013243?logo=numpy&logoColor=white](https://img.shields.io/badge/NumPy-Computing-013243?logo=numpy\&logoColor=white)" alt="NumPy">   \<img src="[https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-Data%20Analysis-150458?logo=pandas\&logoColor=white)" alt="Pandas">   \<img src="[https://img.shields.io/badge/Matplotlib-Visualization-11557c](https://img.shields.io/badge/Matplotlib-Visualization-11557c)" alt="Matplotlib">   \<img src="[https://img.shields.io/badge/License-MIT-yellow.svg](https://img.shields.io/badge/License-MIT-yellow.svg)" alt="MIT License"> \</p>
 
----
 
 ## 📑 Table of Contents
 
@@ -168,10 +166,4 @@ This project is licensed under the **MIT License**. You are free to use, modify,
 
 See the [`LICENSE`](LICENSE) file for details.
 
----
 
-\<p align="center">
-&#x20; \<b>Learning by Doing • Exploring Data • Building Skills\</b>
-&#x20; \<br>
-&#x20; ⭐ If you find this repository useful, consider giving it a star!
-\</p>
