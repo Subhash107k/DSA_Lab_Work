@@ -1,0 +1,345 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[
+    hidelinks,
+    pdftitle={Lab Report 04: Correlation Analysis and Visualization},
+    pdfauthor={Shubhash Kumar Thakur},
+    pdfsubject={Data Science and Analytics Laboratory Report}
+]{hyperref}
+\microtypesetup{expansion=false}
+
+\geometry{top=22mm,bottom=22mm,left=24mm,right=24mm,headheight=15pt,
+          headsep=8mm,footskip=10mm}
+\definecolor{heading}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{555555}
+\definecolor{soft}{HTML}{F7F7F7}
+\definecolor{redaccent}{HTML}{9E1B20}
+\definecolor{gold}{HTML}{C88A16}
+\definecolor{rulegray}{HTML}{BDBDBD}
+\newcommand{\CollegeLogoPath}{../assets/college_logo.png}
+
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\selectfont\bfseries\color{heading}}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{11pt}{4pt}
+\titleformat{\subsection}{\normalfont\fontsize{12.5}{15}\selectfont\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=2pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{muted}\textit{Data Science and Analytics -- Lab Report 04}}
+\fancyhead[R]{\small\color{muted}\textit{Department of ICT}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{soft},
+    frame=single,
+    rulecolor=\color{rulegray},
+    framerule=0.6pt,
+    numbers=left,
+    numberstyle=\tiny\color{muted},
+    numbersep=8pt,
+    xleftmargin=18pt,
+    framexleftmargin=14pt,
+    breaklines=true,
+    showstringspaces=false,
+    tabsize=4,
+    captionpos=b
+}
+\lstset{style=python}
+\newtcolorbox{keybox}{
+    colback=soft,colframe=rulegray,boxrule=0.6pt,arc=2pt,
+    left=10pt,right=10pt,top=6pt,bottom=6pt
+}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\singlespacing
+\setlength{\parskip}{0pt}
+
+\begin{tikzpicture}[remember picture, overlay]
+\draw[heading, line width=1.2pt]
+([xshift=13mm, yshift=-13mm]current page.north west)
+rectangle
+([xshift=-13mm, yshift=13mm]current page.south east);
+\draw[rulegray, line width=0.45pt]
+([xshift=15.5mm, yshift=-15.5mm]current page.north west)
+rectangle
+([xshift=-15.5mm, yshift=15.5mm]current page.south east);
+\fill[redaccent]
+([xshift=15.5mm, yshift=-15.5mm]current page.north west)
+rectangle
+([xshift=-15.5mm, yshift=-18.5mm]current page.north east);
+\fill[gold]
+([xshift=15.5mm, yshift=-18.5mm]current page.north west)
+rectangle
+([xshift=-15.5mm, yshift=-19.6mm]current page.north east);
+\draw[redaccent, line width=1.6pt]
+([xshift=13mm, yshift=21mm]current page.south west) --
+([xshift=13mm, yshift=13mm]current page.south west) --
+([xshift=21mm, yshift=13mm]current page.south west);
+\draw[redaccent, line width=1.6pt]
+([xshift=-13mm, yshift=21mm]current page.south east) --
+([xshift=-13mm, yshift=13mm]current page.south east) --
+([xshift=-21mm, yshift=13mm]current page.south east);
+\end{tikzpicture}
+
+\vspace*{0.55cm}
+{\centering
+{\fontsize{23}{27}\selectfont\bfseries\color{heading}\textls[60]{COSMOS COLLEGE}\par}
+\vspace{0.18cm}
+{\fontsize{11.5}{15}\selectfont\bfseries\color{heading}\textls[95]{OF MANAGEMENT AND TECHNOLOGY}\par}
+\vspace{0.28cm}
+{\color{redaccent}\rule{3.6cm}{0.9pt}}\par
+\vspace{0.24cm}
+{\fontsize{11.5}{15}\selectfont\itshape\color{muted}(Affiliated to Pokhara University)\par}
+\vspace{0.10cm}
+{\fontsize{11}{14}\selectfont\color{muted}Sitapaila, Kathmandu\par}
+
+\vspace{1.25cm}
+\IfFileExists{\CollegeLogoPath}{%
+\includegraphics[width=4.6cm,keepaspectratio]{\CollegeLogoPath}%
+}{%
+\fbox{\parbox[c][4.5cm][c]{4.5cm}{\centering\small\color{muted}College Logo Placeholder\\[4pt]\texttt{college\_logo.png}}}%
+}\par
+
+\vspace{1.25cm}
+{\fontsize{10.5}{14}\selectfont\bfseries\color{redaccent}\textls[120]{DATA SCIENCE AND ANALYTICS}\par}
+\vspace{0.22cm}
+{\fontsize{11}{14}\selectfont\bfseries\color{heading}\textls[70]{LABORATORY REPORT NO. 04}\par}
+
+\vspace{0.45cm}
+{\color{heading}\rule{0.88\textwidth}{1.1pt}}\par
+\vspace{2pt}
+{\color{gold}\rule{0.88\textwidth}{0.5pt}}\par
+\vspace{0.45cm}
+\begin{minipage}{0.86\textwidth}
+\centering
+{\fontsize{18.5}{24}\selectfont\bfseries\color{heading}Correlation Analysis and Visualization\par}
+\vspace{0.28cm}
+{\fontsize{11}{15}\selectfont\itshape\color{muted}Pearson and Spearman Statistics, Correlation Matrices, and Data Visualization\par}
+\end{minipage}\par
+\vspace{0.45cm}
+{\color{gold}\rule{0.88\textwidth}{0.5pt}}\par
+\vspace{2pt}
+{\color{heading}\rule{0.88\textwidth}{1.1pt}}\par
+}
+\vfill
+\begin{tcolorbox}[colback=soft,colframe=rulegray,boxrule=0.6pt,arc=2pt,
+left=14pt,right=14pt,top=12pt,bottom=12pt]
+\noindent
+\begin{minipage}[t]{0.48\textwidth}
+\raggedright
+{\fontsize{11.5}{15}\selectfont\bfseries\color{heading}\textls[40]{SUBMITTED BY}}\par
+\vspace{3pt}
+{\color{redaccent}\rule{\linewidth}{0.8pt}}\par
+\vspace{7pt}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\textbf{Name:} & Shubhash Kumar Thakur\\
+\textbf{Roll No.:} & 230334\\
+\textbf{Faculty:} & BE Computer\\
+\textbf{Group:} & B\\
+\end{tabular}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\raggedright
+{\fontsize{11.5}{15}\selectfont\bfseries\color{heading}\textls[40]{SUBMITTED TO}}\par
+\vspace{3pt}
+{\color{redaccent}\rule{\linewidth}{0.8pt}}\par
+\vspace{7pt}
+\renewcommand{\arraystretch}{1.35}
+\small
+\begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+\textbf{Department:} & ICT\\
+\textbf{Practical Date:} & 12/16/2026\\
+\textbf{Submission Date:} & 12/23/2026\\
+\end{tabular}
+\end{minipage}
+\end{tcolorbox}
+\vspace{0.35cm}
+{\centering\fontsize{9}{12}\selectfont\color{muted}\textls[80]{DEPARTMENT OF INFORMATION AND COMMUNICATION TECHNOLOGY (ICT)}\par}
+\vspace*{0.1cm}
+\end{titlepage}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Abstract}
+This laboratory applies correlation analysis and visualization to two datasets. A constructed 10-observation student dataset is used to compare study hours and attendance with marks using scatter plots, Pearson correlation, Spearman rank correlation, and a correlation heatmap. Seaborn's Titanic dataset is then filtered to complete observations for age, fare, survival, embarkation port, and sex. Its age--fare association is visualized and tested with Pearson correlation. The results demonstrate strong associations in the constructed data and a statistically significant but very weak positive age--fare association in the filtered Titanic sample. The analyses are descriptive and do not establish causation.
+
+\section{Objectives}
+\begin{enumerate}
+\item Inspect a Pandas DataFrame and summarize its numerical variables.
+\item Visualize bivariate relationships with scatter plots and regression lines.
+\item Calculate and compare Pearson and Spearman correlation coefficients.
+\item Build and interpret correlation matrices and annotated heatmaps.
+\item Explain the distinction between statistical significance, practical strength, and causation.
+\end{enumerate}
+
+\section{Variable Types and Method Selection}
+The statistical method must match the measurement type. A variable stored as a number is not necessarily numerical: a roll number is an identifier, and survival coded as 0/1 is binary categorical. Arbitrary category codes should not be averaged or treated as measured quantities.
+
+\begin{table}[H]
+\centering
+\caption{Variable Types and Examples}
+\small
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{2.3cm}p{5.5cm}X@{}}
+\toprule
+Type & Meaning & Example\\
+\midrule
+Numerical & A measured or counted quantity & Marks, age, rainfall\\
+Nominal & Categories without a natural order & Blood group, colour\\
+Ordinal & Categories with a meaningful order & Low, medium, high satisfaction\\
+Identifier & A label identifying a record, not a measured quantity & Student roll number\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Method Selection by Variable Type}
+\small
+\begin{tabularx}{\textwidth}{@{}p{3.1cm}p{3.5cm}p{4.2cm}X@{}}
+\toprule
+Variable types & Initial display & Method & Report\\
+\midrule
+Numerical $\times$ numerical & Scatter plot & Pearson \(r\) for linear association; Spearman \(\rho\) for monotonic association & Coefficient, \(n\), and \(p\)-value, interpreted in context\\
+Categorical $\times$ categorical & Contingency table & Chi-square test of independence; Cram\'er's \(V\) for effect size & \(\chi^2\), degrees of freedom, \(p\)-value, and \(V\)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+This notebook performs numerical association analyses. The categorical-pair workflow is provided as a method-selection guide but is not calculated in the current notebook.
+
+\section{Tools and Dataset}
+The notebook uses Python with Pandas, NumPy, SciPy, Matplotlib, and Seaborn. The first dataset is created directly in the notebook and contains 10 observations for study hours, marks, and attendance. The second dataset is Seaborn's Titanic passenger dataset. The notebook selects \texttt{age}, \texttt{fare}, \texttt{survived}, \texttt{embarked}, and \texttt{sex}, then applies \texttt{dropna()} to those columns. This leaves \(n=712\) complete rows from 891 before calculating the age--fare correlation.
+
+\begin{table}[H]
+\centering
+\caption{Student Dataset: Descriptive Statistics}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Variable} & \textbf{Mean} & \textbf{Std. Dev.} & \textbf{Minimum} & \textbf{Maximum}\\
+\midrule
+Study hours & 5.50 & 3.03 & 1 & 10\\
+Marks & 59.50 & 18.33 & 35 & 90\\
+Attendance & 85.70 & 12.74 & 65 & 100\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+\subsection{Student-performance analysis}
+The notebook constructs the DataFrame and inspects its shape, column types, and summary statistics. Seaborn regression plots visualize study hours versus marks and attendance versus marks. For each pair, \texttt{pearsonr()} estimates the linear association and its p-value, while \texttt{spearmanr()} evaluates the rank-based monotonic association. A Pearson correlation matrix is computed across all three numerical variables and displayed as a heatmap.
+
+\subsection{Titanic age--fare analysis}
+After dropping rows with missing values in the five selected fields, the notebook plots passenger age against fare and calculates Pearson's \(r\) and its p-value with SciPy. A separate correlation heatmap displays pairwise correlations among age, fare, and survival. Because survival is binary, its Pearson correlations with numerical variables can also be interpreted as point-biserial correlations. Sex and embarkation port are not included as numerical measurements in the heatmap.
+
+\section{Results}
+\subsection{Student-performance correlations}
+\begin{table}[H]
+\centering
+\caption{Correlations with Marks in the Student Dataset}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Variable pair} & \textbf{Pearson \(r\)} & \textbf{Pearson \(p\)} & \textbf{Spearman \(\rho\)} & \textbf{Spearman \(p\)}\\
+\midrule
+Study hours and marks & 0.986 & \(1.5\times10^{-7}\) & 1.000 & \(<0.001\)\\
+Attendance and marks & 0.944 & \(4.0\times10^{-5}\) & 1.000 & \(<0.001\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+The correlation matrix reports \(r=0.984\) between study hours and attendance, \(r=0.986\) between study hours and marks, and \(r=0.944\) between attendance and marks. All relationships in this constructed sample are positive and strong. The Spearman coefficients of 1.000 indicate perfectly increasing ranks; the notebook prints their p-values to three decimal places, so a displayed 0.000 is a rounded value, not an exactly zero probability.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{report_assets/student_regression.png}
+\caption{Regression plots for study hours versus marks and attendance versus marks.}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{report_assets/student_correlation_heatmap.png}
+\caption{Pearson correlation matrix for the student dataset.}
+\end{figure}
+
+\subsection{Titanic age--fare relationship}
+For \(n=712\) complete observations, the notebook reports Pearson \(r=0.093\) with \(p=0.0129\) for age and fare. This is a very weak positive linear association. Although the p-value is below 0.05, the coefficient's magnitude indicates that the relationship is small; statistical significance does not imply practical importance. The plotted fare values include several high-fare observations, and Pearson correlation can be sensitive to such outliers.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth]{report_assets/titanic_age_fare_scatter.png}
+\caption{Passenger age plotted against fare in the filtered Titanic sample.}
+\end{figure}
+
+\subsection{Titanic correlation matrix}
+\begin{table}[H]
+\centering
+\caption{Pairwise Pearson Correlations in the Filtered Titanic Sample}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & \textbf{Age} & \textbf{Fare} & \textbf{Survived}\\
+\midrule
+Age & 1.000 & 0.093 & -0.082\\
+Fare & 0.093 & 1.000 & 0.266\\
+Survived & -0.082 & 0.266 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{table}
+The heatmap shows the same weak positive age--fare relationship and a larger positive fare--survival association (\(r=0.266\)) in this subset. Age and survival have a weak negative association (\(r=-0.082\)). These matrix entries are descriptive; the notebook does not calculate separate significance tests for each pair, and none of these associations alone supports a causal conclusion.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{report_assets/titanic_correlation_heatmap.png}
+\caption{Pearson correlation heatmap for age, fare, and survival.}
+\end{figure}
+
+\section{Discussion and Limitations}
+\begin{itemize}
+\item The student dataset has only 10 rows, and its values rise together by design. Its strong coefficients demonstrate how correlation methods work, but do not represent a representative student population.
+\item The Titanic analysis is restricted to rows complete across all five selected fields. Its findings describe that filtered sample and may differ from results based on other subsets.
+\item Pearson correlation measures linear association and can be affected by outliers. Scatter plots are useful for noticing patterns and unusual observations that a coefficient can hide.
+\item A small p-value is evidence against a zero-correlation null hypothesis under the test assumptions; it does not measure effect size and does not prove causation.
+\item A correlation heatmap summarizes pairwise coefficients but does not show uncertainty, statistical significance, confounding, or nonlinear patterns.
+\end{itemize}
+
+\section{Notebook Execution Note}
+The notebook originally contained a standalone Titanic plotting cell with unintended extra indentation and a later duplicate cell with the corrected analysis. The invalid duplicate has been removed; the remaining Titanic cell runs the scatter plot, Pearson test, and heatmap.
+
+\section{Conclusion}
+The lab demonstrates data inspection, regression plotting, Pearson and Spearman correlation, and heatmap-based comparison. The constructed student data produces strong positive correlations, while the filtered Titanic sample has a very weak positive relationship between passenger age and fare (\(r=0.093\)). The results reinforce that correlation coefficients must be interpreted in the context of data construction, sample selection, outliers, and effect size. Correlation identifies association; it does not establish cause and effect.
+
+
+
+\end{document}

@@ -2,8 +2,6 @@
 
 A hands-on collection of **Data Science and Data Analytics laboratory exercises** using Python. This repository documents my practical learning journey through data manipulation, numerical computing, data visualization, statistical analysis, and real-world problem-solving.
 
-
-
 ## 📑 Table of Contents
 
 - [About the Project](#-about-the-project)
@@ -55,18 +53,48 @@ Topics covered:
 
 **Folder:** [`Lab_2/`](Lab_2/) | **Documentation:** [`Lab_2/README.md`](Lab_2/README.md) | **Notebook:** [`Lab_2/Lab_2.ipynb`](Lab_2/Lab_2.ipynb) | **Report:** [`Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf`](Lab_2/Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf)
 
+### Lab 3 – Titanic Data Analysis and Preprocessing
+
+**Objective:** Explore the Titanic passenger dataset, handle missing values, engineer and scale features, and visualize passenger and survival patterns.
+
+Topics covered:
+
+- Dataset inspection, descriptive statistics, duplicate checks, and missing-value analysis.
+- Imputing missing `Age` and `Embarked` values, encoding categorical columns, and dropping `Cabin`.
+- Creating age groups and standardized/min-max-scaled `Age` and `Fare` features.
+- Visualizing passenger distributions, fare patterns, and relationships with survival.
+- Exporting the processed dataset to [`Lab_3/titanic_final.csv`](Lab_3/titanic_final.csv).
+
+**Folder:** [`Lab_3/`](Lab_3/) | **Documentation:** [`Lab_3/README.md`](Lab_3/README.md) | **Notebook:** [`Lab_3/lab.ipynb`](Lab_3/lab.ipynb) | **Data:** [`Lab_3/titanic_final.csv`](Lab_3/titanic_final.csv) | **Report:** [`Lab_Report_03_Titanic_Data_Analysis_and_Preprocessing.pdf`](Lab_3/Lab_Report_03_Titanic_Data_Analysis_and_Preprocessing.pdf)
+
+### Lab 4 – Correlation Analysis and Visualization
+
+**Objective:** Explore associations in student-performance and Titanic passenger data using correlation statistics and visualizations.
+
+Topics covered:
+
+- Summarizing a small student dataset and plotting study hours and attendance against marks.
+- Calculating Pearson and Spearman correlations and interpreting p-values.
+- Visualizing correlation matrices with Seaborn heatmaps.
+- Analyzing the relationship between Titanic passenger age and fare.
+
+**Folder:** [`Lab_4/`](Lab_4/) | **Documentation:** [`Lab_4/README.md`](Lab_4/README.md) | **Notebook:** [`Lab_4/lab_4.ipynb`](Lab_4/lab_4.ipynb) | **Report:** [`Lab_Report_04_Correlation_Analysis_and_Visualization.pdf`](Lab_4/Lab_Report_04_Correlation_Analysis_and_Visualization.pdf)
+
 ---
 
 ## 🛠️ Technologies Used
 
-| Technology       | Purpose                                  |
-| ---------------- | ---------------------------------------- |
-| Python           | Core programming language                |
-| NumPy            | Numerical computing and array operations |
-| Pandas           | Data manipulation and analysis           |
-| Matplotlib       | Data visualization                       |
-| Jupyter Notebook | Interactive coding and experimentation   |
-| Google Colab     | Cloud-based notebook execution           |
+| Technology       | Purpose                                     |
+| ---------------- | ------------------------------------------- |
+| Python           | Core programming language                   |
+| NumPy            | Numerical computing and array operations    |
+| Pandas           | Data manipulation and analysis              |
+| Matplotlib       | Data visualization                          |
+| Seaborn          | Statistical data visualization              |
+| scikit-learn     | Categorical encoding and feature scaling    |
+| SciPy            | Statistical correlation tests                |
+| Jupyter Notebook | Interactive coding and experimentation      |
+| Google Colab     | Cloud-based notebook execution              |
 | LaTeX            | Formatted academic lab reports (`main.tex`) |
 
 ---
@@ -106,7 +134,7 @@ cd DSA_Lab_Work
 ### 3. Install the required libraries
 
 ```bash
-pip install numpy pandas matplotlib jupyter
+pip install numpy pandas scipy matplotlib seaborn scikit-learn jupyter
 ```
 
 ---
@@ -148,6 +176,15 @@ DSA_Lab_Work/
 │   ├── Lab_Report_02_Data_Visualization_and_Student_Analysis.pdf
 │   ├── figure.png
 │   └── README.md
+├── Lab_3/
+│   ├── lab.ipynb
+│   ├── titanic_final.csv
+│   └── README.md
+├── Lab_4/
+│   ├── lab_4.ipynb
+│   ├── Lab_4_Report.tex
+│   ├── Lab_Report_04_Correlation_Analysis_and_Visualization.pdf
+│   └── README.md
 ├── README.md
 ├── LICENSE
 └── .gitignore
@@ -157,7 +194,7 @@ DSA_Lab_Work/
 
 ## 👨‍💻 Author
 
-**Subhash**
+**Subhash Thakur**
 
 - GitHub: [@Subhash107k](https://github.com/Subhash107k)
 - Repository: [DSA_Lab_Work](https://github.com/Subhash107k/DSA_Lab_Work)
@@ -169,5 +206,3 @@ DSA_Lab_Work/
 This project is licensed under the **MIT License**. You are free to use, modify, and distribute the code in accordance with the license terms.
 
 See the [`LICENSE`](LICENSE) file for details.
-
-
