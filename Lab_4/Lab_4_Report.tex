@@ -72,6 +72,16 @@
     captionpos=b
 }
 \lstset{style=python}
+\lstdefinestyle{output}{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{soft},
+    frame=single,
+    rulecolor=\color{rulegray},
+    framerule=0.6pt,
+    breaklines=true,
+    showstringspaces=false,
+    columns=fullflexible
+}
 \newtcolorbox{keybox}{
     colback=soft,colframe=rulegray,boxrule=0.6pt,arc=2pt,
     left=10pt,right=10pt,top=6pt,bottom=6pt
@@ -116,8 +126,7 @@ rectangle
 \vspace{0.18cm}
 {\fontsize{11.5}{15}\selectfont\bfseries\color{heading}\textls[95]{OF MANAGEMENT AND TECHNOLOGY}\par}
 \vspace{0.28cm}
-{\color{redaccent}\rule{3.6cm}{0.9pt}}\par
-\vspace{0.24cm}
+\vspace{0.52cm}
 {\fontsize{11.5}{15}\selectfont\itshape\color{muted}(Affiliated to Pokhara University)\par}
 \vspace{0.10cm}
 {\fontsize{11}{14}\selectfont\color{muted}Sitapaila, Kathmandu\par}
@@ -205,7 +214,8 @@ This laboratory applies correlation analysis and visualization to two datasets. 
 \item Explain the distinction between statistical significance, practical strength, and causation.
 \end{enumerate}
 
-\section{Variable Types and Method Selection}
+\section{Theory}
+\subsection{Variable Types and Method Selection}
 The statistical method must match the measurement type. A variable stored as a number is not necessarily numerical: a roll number is an identifier, and survival coded as 0/1 is binary categorical. Arbitrary category codes should not be averaged or treated as measured quantities.
 
 \begin{table}[H]
@@ -265,7 +275,80 @@ The notebook constructs the DataFrame and inspects its shape, column types, and 
 \subsection{Titanic age--fare analysis}
 After dropping rows with missing values in the five selected fields, the notebook plots passenger age against fare and calculates Pearson's \(r\) and its p-value with SciPy. A separate correlation heatmap displays pairwise correlations among age, fare, and survival. Because survival is binary, its Pearson correlations with numerical variables can also be interpreted as point-biserial correlations. Sex and embarkation port are not included as numerical measurements in the heatmap.
 
-\section{Results}
+\section{Program}
+The following source code carries out the student and Titanic analyses described above.
+
+\subsection{Source Code}
+\begin{lstlisting}[style=python]
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from scipy.stats import pearsonr, spearmanr
+
+df = pd.DataFrame({
+    'Study_Hours': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+    'Marks': [35, 40, 45, 50, 55, 60, 65, 70, 85, 90],
+    'Attendance': [65, 70, 75, 80, 85, 90, 95, 98, 99, 100]
+})
+
+print(df.shape)
+print(df.info())
+print(df.describe())
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+sns.regplot(data=df, x='Study_Hours', y='Marks', ax=axes[0])
+axes[0].set_title('Study_Hours vs Marks')
+sns.regplot(data=df, x='Attendance', y='Marks', ax=axes[1])
+axes[1].set_title('Attendance vs Marks')
+plt.tight_layout()
+plt.show()
+
+pairs = [('Study_Hours', 'Marks'), ('Attendance', 'Marks')]
+for x, y in pairs:
+    pair = df[[x, y]].dropna()
+    r, p_r = pearsonr(pair[x], pair[y])
+    rho, p_s = spearmanr(pair[x], pair[y])
+    print(f'{x} vs {y}:')
+    print(f' n = {len(pair)}')
+    print(f' r = {r:.3f}, p = {p_r:.2g}')
+    print(f' rho = {rho:.3f}, p = {p_s:.3g}')
+
+corr = df.corr(method='pearson')
+print(corr.round(3))
+sns.heatmap(corr, annot=True, cmap='coolwarm',
+            fmt='.3f', vmin=-1, vmax=1)
+plt.title('Pearson correlation matrix')
+plt.tight_layout()
+plt.show()
+
+titanic = sns.load_dataset('titanic')
+t = titanic[['age', 'fare', 'survived',
+             'embarked', 'sex']].dropna()
+
+plt.figure(figsize=(7, 5))
+sns.scatterplot(data=t, x='age', y='fare')
+plt.title('Age vs Fare')
+plt.xlabel('Age')
+plt.ylabel('Fare')
+plt.tight_layout()
+plt.show()
+
+r, p = pearsonr(t['age'], t['fare'])
+print(f'Sample size (n): {len(t)}')
+print(f'Correlation (r): {r:.3f}')
+print(f'P-value: {p:.4g}')
+
+corr = t[['age', 'fare', 'survived']].corr()
+plt.figure(figsize=(7, 5))
+sns.heatmap(corr, annot=True, cmap='coolwarm',
+            fmt='.3f', linewidths=0.5)
+plt.title('Titanic Correlation Heatmap')
+plt.tight_layout()
+plt.show()
+\end{lstlisting}
+
+\section{Output and Results}
 \subsection{Student-performance correlations}
 \begin{table}[H]
 \centering
@@ -325,21 +408,57 @@ The heatmap shows the same weak positive age--fare relationship and a larger pos
 \caption{Pearson correlation heatmap for age, fare, and survival.}
 \end{figure}
 
-\section{Discussion and Limitations}
-\begin{itemize}
-\item The student dataset has only 10 rows, and its values rise together by design. Its strong coefficients demonstrate how correlation methods work, but do not represent a representative student population.
-\item The Titanic analysis is restricted to rows complete across all five selected fields. Its findings describe that filtered sample and may differ from results based on other subsets.
-\item Pearson correlation measures linear association and can be affected by outliers. Scatter plots are useful for noticing patterns and unusual observations that a coefficient can hide.
-\item A small p-value is evidence against a zero-correlation null hypothesis under the test assumptions; it does not measure effect size and does not prove causation.
-\item A correlation heatmap summarizes pairwise coefficients but does not show uncertainty, statistical significance, confounding, or nonlinear patterns.
-\end{itemize}
+\subsection{Console Output}
+\begin{lstlisting}[style=output]
+(10, 3)
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 10 entries, 0 to 9
+Data columns (total 3 columns):
+ #   Column       Non-Null Count  Dtype
+---  ------       --------------  -----
+ 0   Study_Hours  10 non-null     int64
+ 1   Marks        10 non-null     int64
+ 2   Attendance   10 non-null     int64
+dtypes: int64(3)
+memory usage: 372.0 bytes
+None
 
-\section{Notebook Execution Note}
-The notebook originally contained a standalone Titanic plotting cell with unintended extra indentation and a later duplicate cell with the corrected analysis. The invalid duplicate has been removed; the remaining Titanic cell runs the scatter plot, Pearson test, and heatmap.
+       Study_Hours      Marks  Attendance
+count     10.00000  10.000000   10.000000
+mean       5.50000  59.500000   85.700000
+std        3.02765  18.325756   12.737085
+min        1.00000  35.000000   65.000000
+25%        3.25000  46.250000   76.250000
+50%        5.50000  57.500000   87.500000
+75%        7.75000  68.750000   97.250000
+max       10.00000  90.000000  100.000000
 
-\section{Conclusion}
-The lab demonstrates data inspection, regression plotting, Pearson and Spearman correlation, and heatmap-based comparison. The constructed student data produces strong positive correlations, while the filtered Titanic sample has a very weak positive relationship between passenger age and fare (\(r=0.093\)). The results reinforce that correlation coefficients must be interpreted in the context of data construction, sample selection, outliers, and effect size. Correlation identifies association; it does not establish cause and effect.
+Study_Hours vs Marks:
+ n = 10
+ r = 0.986, p = 1.5e-07
+ rho = 1.000, p = 6.65e-64
+Attendance vs Marks:
+ n = 10
+ r = 0.944, p = 4e-05
+ rho = 1.000, p = 6.65e-64
 
+              Study_Hours  Marks  Attendance
+Study_Hours        1.000  0.986       0.984
+Marks              0.986  1.000       0.944
+Attendance         0.984  0.944       1.000
 
+Sample size (n): 712
+Correlation (r): 0.093
+P-value: 0.0129
+\end{lstlisting}
+
+\clearpage
+\section*{Discussion and Limitations}
+In the 10-row student dataset, study hours and marks have a strong positive Pearson correlation (\(r=0.986\)); attendance and marks are also strongly correlated (\(r=0.944\)). Spearman's \(\rho=1.000\) for both pairs because each variable rises in rank with marks. These patterns were built into the small example, so the low p-values do not establish that the relationships generalize or that either factor causes higher marks. Study hours and attendance are themselves correlated (\(r=0.984\)), making their separate effects difficult to distinguish.
+
+For the 712 complete Titanic records, age and fare have a very weak positive relationship (\(r=0.093\), \(p=0.0129\)). The p-value is below 0.05, but the small coefficient indicates little linear association in practical terms. Complete-case filtering may affect which passengers are represented, and unusually high fares may influence Pearson's coefficient. The heatmap's fare--survival (\(r=0.266\)) and age--survival (\(r=-0.082\)) values are descriptive; separate significance tests were not performed for those pairs. The categorical chi-square workflow introduced earlier was not applied in this notebook.
+
+\section*{Conclusion}
+This lab demonstrates how scatter plots, Pearson correlation, Spearman correlation, and heatmaps can summarize relationships in numerical data. The student example shows strong, deliberately ordered associations, while the Titanic analysis finds only a very weak age--fare association despite statistical significance. Results should be interpreted using effect size, sample selection, variable type, and the data-generation process. Correlation describes association and does not prove causation.
 
 \end{document}
