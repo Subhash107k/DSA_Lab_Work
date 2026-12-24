@@ -1,0 +1,696 @@
+% ==============================================================================
+% COSMOS COLLEGE OF MANAGEMENT AND TECHNOLOGY
+% University Laboratory Report -- Lab Report 05: Association Analysis
+% ==============================================================================
+\documentclass[12pt,a4paper]{article}
+
+% ==============================================================================
+% 1. EDITABLE DOCUMENT METADATA
+% ==============================================================================
+\newcommand{\InstitutionName}{COSMOS COLLEGE OF MANAGEMENT AND TECHNOLOGY}
+\newcommand{\Affiliation}{Affiliated to Pokhara University}
+\newcommand{\CollegeLocation}{Sitapaila, Kathmandu}
+\newcommand{\CollegeLogoPath}{../assets/college_logo.png}
+
+\newcommand{\CourseName}{Data Science and Analytics}
+\newcommand{\ReportTitle}{Association Analysis Using Chi-Square Test and Cram\'er's V}
+\newcommand{\ReportSubtitle}{Contingency Tables, Independence Testing, Effect Size, and Categorical Visualization}
+\newcommand{\ReportShortTitle}{Association Analysis Using Chi-Square Test}
+\newcommand{\LabReportNumber}{05}
+
+\newcommand{\StudentName}{Shubhash Kumar Thakur}
+\newcommand{\StudentRollNo}{230334}
+\newcommand{\StudentFaculty}{BE Computer}
+\newcommand{\StudentGroup}{B}
+\newcommand{\DepartmentName}{ICT}
+
+\newcommand{\PracticalDate}{12/23/2026}
+\newcommand{\SubmissionDate}{12/30/2026}
+\newcommand{\SubmittedToInstructor}{}
+
+% ==============================================================================
+% 2. PACKAGES AND LAYOUT
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{etoolbox}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[
+    hidelinks,
+    bookmarksnumbered=true,
+    bookmarksopen=true,
+    pdftitle={Lab Report 05: Association Analysis Using Chi-Square Test and Cramer's V},
+    pdfauthor={\StudentName},
+    pdfsubject={Data Science and Analytics Laboratory Report}
+]{hyperref}
+\microtypesetup{expansion=false}
+
+\geometry{
+    a4paper,
+    top=22mm,
+    bottom=22mm,
+    left=24mm,
+    right=24mm,
+    headheight=15pt,
+    headsep=8mm,
+    footskip=10mm
+}
+
+% ==============================================================================
+% 3. ACADEMIC COLOR PALETTE
+% ==============================================================================
+\definecolor{headingcolor}{HTML}{1A1A1A}
+\definecolor{subheadingcolor}{HTML}{2B2B2B}
+\definecolor{bodytext}{HTML}{111111}
+\definecolor{mutedgray}{HTML}{555555}
+\definecolor{rulegray}{HTML}{BDBDBD}
+\definecolor{softbg}{HTML}{F7F7F7}
+\definecolor{accentred}{HTML}{9E1B20}
+\definecolor{accentgold}{HTML}{C88A16}
+\definecolor{codekeyword}{HTML}{111111}
+\definecolor{codecomment}{HTML}{5E5E5E}
+\definecolor{codestring}{HTML}{333333}
+
+% ==============================================================================
+% 4. TYPOGRAPHY, HEADINGS, AND HEADERS/FOOTERS
+% ==============================================================================
+\color{bodytext}
+\setstretch{1.18}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\emergencystretch=1.5em
+
+\titleformat{\section}
+    {\normalfont\fontsize{14}{17}\selectfont\bfseries\color{headingcolor}}
+    {\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{4pt plus 1pt minus 1pt}
+
+\titleformat{\subsection}
+    {\normalfont\fontsize{12.5}{15}\selectfont\bfseries\color{subheadingcolor}}
+    {\thesubsection}{0.55em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt minus 1pt}
+
+\setlist[itemize]{leftmargin=1.6em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.8em, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mutedgray}\textit{\CourseName\ -- Lab Report \LabReportNumber}}
+\fancyhead[R]{\small\color{mutedgray}\textit{Department of \DepartmentName}}
+\fancyfoot[C]{\small\color{bodytext}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\makeatletter
+\patchcmd{\headrule}{\hrule}{\color{rulegray}\hrule}{}{}
+\patchcmd{\footrule}{\hrule}{\color{rulegray}\hrule}{}{}
+\makeatother
+
+% ==============================================================================
+% 5. BOXES AND LISTING STYLES
+% ==============================================================================
+\newtcolorbox{equationbox}{
+    colback=softbg,
+    colframe=rulegray,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=4pt,
+    bottom=6pt,
+    before skip=6pt,
+    after skip=6pt,
+    before upper={\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{2pt}}
+}
+
+\newtcolorbox{keybox}{
+    colback=softbg,
+    colframe=rulegray,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=10pt,
+    right=10pt,
+    top=6pt,
+    bottom=6pt,
+    before skip=6pt,
+    after skip=6pt
+}
+
+\renewcommand{\lstlistingname}{Listing}
+\lstdefinestyle{python}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize\color{bodytext},
+    keywordstyle=\bfseries\color{codekeyword},
+    commentstyle=\itshape\color{codecomment},
+    stringstyle=\color{codestring},
+    backgroundcolor=\color{softbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{rulegray},
+    numbers=left,
+    numberstyle=\tiny\ttfamily\color{mutedgray},
+    numbersep=8pt,
+    xleftmargin=18pt,
+    framexleftmargin=14pt,
+    framextopmargin=4pt,
+    framexbottommargin=4pt,
+    tabsize=4,
+    showstringspaces=false,
+    keepspaces=true,
+    breaklines=true,
+    breakatwhitespace=true,
+    captionpos=t,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+\lstset{style=python}
+
+\lstdefinestyle{output}{
+    basicstyle=\ttfamily\footnotesize\color{bodytext},
+    backgroundcolor=\color{softbg},
+    frame=single,
+    framerule=0.6pt,
+    rulecolor=\color{rulegray},
+    framextopmargin=4pt,
+    framexbottommargin=4pt,
+    breaklines=true,
+    showstringspaces=false,
+    columns=fullflexible,
+    numbers=none,
+    xleftmargin=0pt,
+    framexleftmargin=4pt,
+    aboveskip=6pt,
+    belowskip=6pt
+}
+
+% ==============================================================================
+% 6. DOCUMENT BODY
+% ==============================================================================
+\begin{document}
+
+% ------------------------------------------------------------------------------
+% COVER PAGE (ORIGINAL COSMOS COLLEGE FORMAT)
+% ------------------------------------------------------------------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \thispagestyle{empty}
+    \singlespacing
+    \setlength{\parskip}{0pt}
+
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[headingcolor, line width=1.2pt]
+            ([xshift=13mm, yshift=-13mm]current page.north west)
+            rectangle
+            ([xshift=-13mm, yshift=13mm]current page.south east);
+        \draw[rulegray, line width=0.45pt]
+            ([xshift=15.5mm, yshift=-15.5mm]current page.north west)
+            rectangle
+            ([xshift=-15.5mm, yshift=15.5mm]current page.south east);
+        \fill[accentred]
+            ([xshift=15.5mm, yshift=-15.5mm]current page.north west)
+            rectangle
+            ([xshift=-15.5mm, yshift=-18.5mm]current page.north east);
+        \fill[accentgold]
+            ([xshift=15.5mm, yshift=-18.5mm]current page.north west)
+            rectangle
+            ([xshift=-15.5mm, yshift=-19.6mm]current page.north east);
+        \draw[accentred, line width=1.6pt]
+            ([xshift=13mm, yshift=21mm]current page.south west) --
+            ([xshift=13mm, yshift=13mm]current page.south west) --
+            ([xshift=21mm, yshift=13mm]current page.south west);
+        \draw[accentred, line width=1.6pt]
+            ([xshift=-13mm, yshift=21mm]current page.south east) --
+            ([xshift=-13mm, yshift=13mm]current page.south east) --
+            ([xshift=-21mm, yshift=13mm]current page.south east);
+    \end{tikzpicture}
+
+    \vspace*{0.55cm}
+
+    {\centering
+        {\fontsize{23}{27}\selectfont\bfseries\color{headingcolor}\textls[60]{COSMOS COLLEGE}\par}
+        \vspace{0.18cm}
+        {\fontsize{11.5}{15}\selectfont\bfseries\color{subheadingcolor}\textls[95]{OF MANAGEMENT AND TECHNOLOGY}\par}
+        \vspace{0.52cm}
+        {\fontsize{11.5}{15}\selectfont\itshape\color{mutedgray}(\Affiliation)\par}
+        \vspace{0.10cm}
+        {\fontsize{11}{14}\selectfont\color{mutedgray}\CollegeLocation\par}
+
+        \vspace{1.25cm}
+
+        \IfFileExists{\CollegeLogoPath}{%
+            \includegraphics[width=4.6cm,keepaspectratio]{\CollegeLogoPath}%
+        }{%
+            \fbox{\parbox[c][4.5cm][c]{4.5cm}{\centering\small\color{mutedgray}%
+                College Logo Placeholder\\[4pt]\texttt{college\_logo.png}}}%
+        }\par
+
+        \vspace{1.25cm}
+
+        {\fontsize{10.5}{14}\selectfont\bfseries\color{accentred}\textls[120]{\MakeUppercase{\CourseName}}\par}
+        \vspace{0.22cm}
+        {\fontsize{11}{14}\selectfont\bfseries\color{subheadingcolor}\textls[70]{LABORATORY REPORT NO.\ \LabReportNumber}\par}
+
+        \vspace{0.45cm}
+
+        {\color{headingcolor}\rule{0.88\textwidth}{1.1pt}}\par
+        \vspace{2pt}
+        {\color{accentgold}\rule{0.88\textwidth}{0.5pt}}\par
+        \vspace{0.45cm}
+
+        \begin{minipage}{0.86\textwidth}
+            \centering
+            {\fontsize{18.5}{24}\selectfont\bfseries\color{headingcolor}\ReportTitle\par}
+            \vspace{0.28cm}
+            {\fontsize{11}{15}\selectfont\itshape\color{mutedgray}\ReportSubtitle\par}
+        \end{minipage}\par
+
+        \vspace{0.45cm}
+        {\color{accentgold}\rule{0.88\textwidth}{0.5pt}}\par
+        \vspace{2pt}
+        {\color{headingcolor}\rule{0.88\textwidth}{1.1pt}}\par
+    }
+
+    \vfill
+
+    \begin{tcolorbox}[
+        colback=softbg,
+        colframe=rulegray,
+        boxrule=0.6pt,
+        arc=2pt,
+        left=14pt,
+        right=14pt,
+        top=12pt,
+        bottom=12pt
+    ]
+        \noindent
+        \begin{minipage}[t]{0.48\textwidth}
+            \raggedright
+            {\fontsize{11.5}{15}\selectfont\bfseries\color{headingcolor}\textls[40]{SUBMITTED BY}}\par
+            \vspace{3pt}
+            {\color{accentred}\rule{\linewidth}{0.8pt}}\par
+            \vspace{7pt}
+            \renewcommand{\arraystretch}{1.35}
+            \small
+            \begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{4.3cm}@{}}
+                \textbf{Name:}     & \StudentName \\
+                \textbf{Roll No.:} & \StudentRollNo \\
+                \textbf{Faculty:}  & \StudentFaculty \\
+                \textbf{Group:}    & \StudentGroup \\
+            \end{tabular}
+        \end{minipage}%
+        \hfill
+        \begin{minipage}[t]{0.46\textwidth}
+            \raggedright
+            {\fontsize{11.5}{15}\selectfont\bfseries\color{headingcolor}\textls[40]{SUBMITTED TO}}\par
+            \vspace{3pt}
+            {\color{accentred}\rule{\linewidth}{0.8pt}}\par
+            \vspace{7pt}
+            \renewcommand{\arraystretch}{1.35}
+            \small
+            \begin{tabular}{@{}l@{\hspace{0.55em}}>{\raggedright\arraybackslash}p{3.1cm}@{}}
+                \ifdefempty{\SubmittedToInstructor}{}{%
+                    \textbf{Instructor:} & \SubmittedToInstructor \\
+                }%
+                \textbf{Department:}      & \DepartmentName \\
+                \textbf{Practical Date:}  & \PracticalDate \\
+                \textbf{Submission Date:} & \SubmissionDate \\
+            \end{tabular}
+        \end{minipage}
+    \end{tcolorbox}
+
+    \vspace{0.35cm}
+    {\centering\fontsize{9}{12}\selectfont\color{mutedgray}\textls[80]{DEPARTMENT OF INFORMATION AND COMMUNICATION TECHNOLOGY (\DepartmentName)}\par}
+    \vspace*{0.1cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ------------------------------------------------------------------------------
+% SECTION 1: TITLE AND OVERVIEW
+% ------------------------------------------------------------------------------
+\section{Title and Overview}
+
+\textbf{Association Analysis of Categorical Variables Using Chi-Square Test and Cram\'er's V}
+
+In Lab~4, we studied relationships between numerical variables using scatter plots, Pearson's~$r$, and Spearman's~$\rho$. When both variables are categorical, such as gender, product choice, ticket class, or survival status, correlation coefficients cannot be applied directly. In this lab (\texttt{Lab\_5/lab\_5.ipynb}), we analyze categorical pairs using contingency tables, Pearson's Chi-square ($\chi^2$) test of independence, expected frequencies, Cram\'er's~$V$, and stacked bar charts.
+
+The work is divided into two exercises:
+\begin{itemize}
+    \item \textbf{Part~B (Gender vs.\ Product Preference):} Uses a 100-row sample dataset to check whether male and female respondents differ in choosing Product~A or Product~B, followed by a stacked proportion plot.
+    \item \textbf{Independent Challenge (Titanic Dataset):} Loads Seaborn's \texttt{titanic} and \texttt{tips} datasets for inspection and runs a loop over four categorical pairs in \texttt{titanic}: \texttt{sex vs survived}, \texttt{pclass vs survived}, \texttt{embarked vs survived}, and \texttt{sex vs pclass}.
+\end{itemize}
+
+% ------------------------------------------------------------------------------
+% SECTION 2: OBJECTIVES
+% ------------------------------------------------------------------------------
+\section{Objectives}
+
+The main goals of this lab are:
+\begin{enumerate}
+    \item To build contingency tables and row-wise proportion tables using \texttt{pd.crosstab()}.
+    \item To run Pearson's Chi-square test with \texttt{chi2\_contingency()} in SciPy and check expected cell counts under the null hypothesis.
+    \item To calculate Cram\'er's~$V$ so the strength of an association can be judged separately from sample size.
+    \item To plot within-group category proportions using stacked bar charts.
+    \item To read real-world test results carefully, keeping in mind that statistical significance does not mean a large effect or cause and effect.
+\end{enumerate}
+
+% ------------------------------------------------------------------------------
+% SECTION 3: TECHNOLOGIES AND DATASETS USED
+% ------------------------------------------------------------------------------
+\section{Technologies and Datasets Used}
+
+All code was written and run in Python~3 (Jupyter Notebook / Google Colab). Table~\ref{tab:tech} lists the libraries and functions used in the notebook.
+
+\begin{table}[H]
+    \centering
+    \caption{Python Libraries and Tools Used in Lab 5}
+    \label{tab:tech}
+    \small
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabularx}{\textwidth}{@{}>{\bfseries}p{3.0cm}p{4.3cm}X@{}}
+        \toprule
+        Tool / Library & Key Functions Used & Role in Lab 5 \\
+        \midrule
+        Pandas & \texttt{DataFrame}, \texttt{crosstab()}, \texttt{div()} & Creating the survey table, cross-tabulations, and row proportions. \\
+        SciPy & \texttt{chi2\_contingency()} & Computing $\chi^2$, degrees of freedom, $p$-values, and expected counts. \\
+        NumPy & \texttt{np.sqrt()}, \texttt{.to\_numpy().sum()} & Summing table counts and computing Cram\'er's~$V$. \\
+        Matplotlib & \texttt{plot(kind='bar')}, \texttt{ylabel()}, \texttt{show()} & Drawing stacked bar charts and labeling axes. \\
+        Seaborn & \texttt{sns.load\_dataset()} & Loading the built-in \texttt{titanic} and \texttt{tips} datasets. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Three datasets are used in the notebook. First, \texttt{df\_cat} is a small created dataset with 100 rows (50 Male, 50 Female) and a binary preference column (\texttt{A} or \texttt{B}). Second, Seaborn's \texttt{titanic} dataset contains 891 passenger records and 15 columns, from which \texttt{sex}, \texttt{pclass}, \texttt{embarked}, and \texttt{survived} are tested (two rows have missing \texttt{embarked} values, leaving 889 rows for that pair). Third, Seaborn's \texttt{tips} dataset (244 rows, 7 columns) is loaded and previewed with \texttt{head()}, though the Chi-square loop runs only on \texttt{titanic}.
+
+% ------------------------------------------------------------------------------
+% SECTION 4: METHODOLOGY AND STATISTICAL THEORY
+% ------------------------------------------------------------------------------
+\section{Methodology and Statistical Theory}
+
+\subsection{Contingency Tables and Hypotheses}
+
+For two categorical variables, the first step is to organize the counts into an $r \times c$ contingency table where cell $(i, j)$ holds the observed count $O_{ij}$. Because group totals are often unequal (for instance, 314 females and 577 males in the Titanic data), dividing each row by its row total $R_i$ converts raw counts into row proportions that are easier to compare directly.
+
+The Chi-square test of independence checks two competing hypotheses:
+\begin{itemize}
+    \item \textbf{Null Hypothesis ($H_0$):} The two variables are independent, meaning the column category percentages are the same across every row group.
+    \item \textbf{Alternative Hypothesis ($H_1$):} The two variables are associated (not independent).
+\end{itemize}
+
+\subsection{Expected Frequencies and Pearson's Chi-Square Statistic}
+
+If $H_0$ were true, the expected count $E_{ij}$ in each cell depends only on the row total $R_i$, column total $C_j$, and overall sample size $n$ (Equation~\ref{eq:expected}). Pearson's $\chi^2$ statistic then measures how far the observed counts deviate from those expected counts (Equation~\ref{eq:chi2}):
+
+\begin{equationbox}
+\begin{equation}
+    E_{ij} = \frac{R_i \cdot C_j}{n}
+    \label{eq:expected}
+\end{equation}
+\end{equationbox}
+
+\begin{equationbox}
+\begin{equation}
+    \chi^2 = \sum_{i=1}^{r} \sum_{j=1}^{c} \frac{(O_{ij} - E_{ij})^2}{E_{ij}},
+    \qquad \text{df} = (r - 1)(c - 1)
+    \label{eq:chi2}
+\end{equation}
+\end{equationbox}
+
+By default, SciPy applies Yates' continuity correction to $2\times2$ tables, so we set \texttt{correction=False} to use the standard Pearson $\chi^2$ formula in Equation~\eqref{eq:chi2} across all tables. For the Chi-square approximation to be reliable, records should be independent and expected cell frequencies should be at least 5.
+
+\subsection{Cram\'er's V Effect Size}
+
+A well-known limitation of $\chi^2$ is that it grows directly with sample size $n$. With hundreds of rows, even a minor difference between groups can produce a very small $p$-value. To measure practical strength on a fixed scale from $0$ to $1$, we compute \textbf{Cram\'er's~$V$} using Equation~\eqref{eq:cramerv}:
+
+\begin{equationbox}
+\begin{equation}
+    V = \sqrt{\frac{\chi^2}{n \cdot (k - 1)}}, \qquad k = \min(r, c)
+    \label{eq:cramerv}
+\end{equation}
+\end{equationbox}
+
+Every table in this lab has either two rows or two columns, so $k = \min(r, c) = 2$ and $k - 1 = 1$. As a rough rule of thumb for $k - 1 = 1$, values near $0.10$ indicate a weak association, values near $0.30$ indicate a moderate association, and values around $0.50$ or higher indicate a strong association.
+
+% ------------------------------------------------------------------------------
+% SECTION 5: IMPLEMENTATION DETAILS
+% ------------------------------------------------------------------------------
+\section{Implementation Details}
+
+\subsection{Part B: Gender vs.\ Product Preference}
+
+Listing~\ref{lst:partb} shows the code for Tasks B1 to B3 in \texttt{lab\_5.ipynb}. It creates the 100-row DataFrame, prints the contingency table and row proportions, runs \texttt{chi2\_contingency()} with \texttt{correction=False}, calculates Cram\'er's~$V$, and plots a stacked bar chart of preference within each gender.
+
+{\setstretch{1.05}
+\begin{lstlisting}[caption={Part B -- Contingency Table, Chi-Square Test, Cram\'er's V, and Stacked Bar Chart}, label={lst:partb}]
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from scipy.stats import chi2_contingency
+
+# Task B1: Build the contingency table and row proportions
+df_cat = pd.DataFrame({
+    'Gender': ['Male'] * 50 + ['Female'] * 50,
+    'Preference': ['A'] * 30 + ['B'] * 20 + ['A'] * 15 + ['B'] * 35
+})
+observed = pd.crosstab(df_cat['Gender'], df_cat['Preference'])
+print(observed)
+print(observed.div(observed.sum(axis=1), axis=0))
+
+# Task B2: Run Pearson's chi-square test of independence
+chi2, p, dof, expected = chi2_contingency(observed, correction=False)
+print(f'chi2={chi2:.3f},df={dof},p={p:.4f}')
+print(expected)
+
+# Task B3: Compute Cramer's V and plot stacked proportions
+n = observed.to_numpy().sum()
+k = min(observed.shape)
+v = np.sqrt(chi2 / (n * (k - 1)))
+print(f"cramer' v={v:.3f}")
+
+props = observed.div(observed.sum(axis=1), axis=0)
+props.plot(kind='bar', stacked=True)
+plt.ylabel('proportion within gender')
+plt.title('Product preference by gender')
+plt.show()
+\end{lstlisting}
+}
+
+\subsection{Independent Challenge: Titanic Categorical Pairs}
+
+Listing~\ref{lst:titanic} loads and previews the \texttt{titanic} and \texttt{tips} datasets, then loops through four categorical pairs from \texttt{titanic}. For each pair, \texttt{pd.crosstab()} computes both counts and row percentages (\texttt{normalize='index'}), and the loop prints $\chi^2$, $\text{df}$, $p$, Cram\'er's~$V$, and the expected count matrix. Because \texttt{pd.crosstab()} drops rows with \texttt{NaN} values automatically, the two missing values in \texttt{embarked} are excluded without extra preprocessing.
+
+{\setstretch{1.05}
+\begin{lstlisting}[caption={Independent Challenge -- Dataset Previews and Titanic Chi-Square Loop}, label={lst:titanic}]
+import numpy as np
+import pandas as pd
+import seaborn as sns
+from scipy.stats import chi2_contingency
+
+# Load and preview built-in datasets
+titanic = sns.load_dataset('titanic')
+tips = sns.load_dataset('tips')
+print("Titanic Dataset:")
+display(titanic.head())
+print("\nTips Dataset:")
+display(tips.head())
+
+# Run Chi-square and Cramer's V across four Titanic pairs
+df = sns.load_dataset('titanic')
+pairs = [
+    ("sex", "survived"),
+    ("pclass", "survived"),
+    ("embarked", "survived"),
+    ("sex", "pclass")
+]
+
+for a, b in pairs:
+    ct = pd.crosstab(df[a], df[b])
+    chi2, p, dof, expected = chi2_contingency(ct, correction=False)
+    v = np.sqrt(chi2 / (ct.values.sum() * (min(ct.shape) - 1)))
+
+    print(f"\n=== {a} vs {b} ===")
+    print("Observed Contingency Table:")
+    print(ct)
+    print("\nRow Proportions (%):")
+    print((pd.crosstab(df[a], df[b], normalize='index') * 100).round(1))
+    print(f"\nchi2={chi2:.2f}, dof={dof}, p={p:.3g}, Cramer's V={v:.3f}")
+    print("Expected Frequencies:")
+    print(expected)
+    print("=" * 30)
+\end{lstlisting}
+}
+
+% ------------------------------------------------------------------------------
+% SECTION 6: RESULTS AND VISUALIZATIONS
+% ------------------------------------------------------------------------------
+\section{Results and Visualizations}
+
+\subsection{Part B: Gender vs.\ Product Preference}
+
+Table~\ref{tab:partb-results} compares the observed counts, row percentages, and expected counts for the 100 survey rows. If gender and preference were unrelated, both groups would have $22.5$ choices for Product~A and $27.5$ for Product~B. Instead, 60\% of male respondents chose Product~A while 70\% of female respondents chose Product~B.
+
+\begin{table}[H]
+    \centering
+    \caption{Part B Contingency Table: Observed Counts, Row Proportions, and Expected Counts ($n=100$)}
+    \label{tab:partb-results}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.20}
+    \begin{tabular}{@{}lccccc@{}}
+        \toprule
+        \textbf{Gender} & \textbf{Pref.\ A (Obs./\%)} & \textbf{Pref.\ B (Obs./\%)} & \textbf{Exp.\ A} & \textbf{Exp.\ B} & \textbf{Total} \\
+        \midrule
+        Female & 15 (30.0\%) & 35 (70.0\%) & 22.5 & 27.5 & 50 \\
+        Male   & 30 (60.0\%) & 20 (40.0\%) & 22.5 & 27.5 & 50 \\
+        \midrule
+        \textbf{Total} & \textbf{45 (45.0\%)} & \textbf{55 (55.0\%)} & \textbf{45.0} & \textbf{55.0} & \textbf{100} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The Chi-square test gives $\chi^2 = 9.091$ with $\text{df}=1$ and $p = 0.0026$. Because $p < 0.05$, we reject the null hypothesis of independence. Cram\'er's $V = 0.302$ points to a moderate association, and all expected counts are well above 5 ($22.5$ and $27.5$). Figure~\ref{fig:gender-pref} shows the stacked bar chart generated by the notebook, where the reversed split between Male and Female bars is easy to see.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{report_assets/gender_product_preference.png}
+    \caption{Stacked proportion bar chart of product preference by gender produced by \texttt{lab\_5.ipynb} ($\chi^2=9.091$, $p=0.0026$, Cram\'er's $V=0.302$).}
+    \label{fig:gender-pref}
+\end{figure}
+
+\subsection{Independent Challenge: Titanic Categorical Associations}
+
+Table~\ref{tab:titanic-summary} brings together the test results for all four Titanic pairs, and Table~\ref{tab:titanic-props} lists the exact observed counts and survival percentages for the three pairs involving \texttt{survived}.
+
+\begin{table}[H]
+    \centering
+    \caption{Summary of Chi-Square Tests and Cram\'er's V Across Four Titanic Variable Pairs}
+    \label{tab:titanic-summary}
+    \small
+    \renewcommand{\arraystretch}{1.20}
+    \begin{tabular}{@{}lcccccc@{}}
+        \toprule
+        \textbf{Variable Pair} & \textbf{$n$} & \textbf{$\chi^2$} & \textbf{df} & \textbf{$p$-value} & \textbf{Cram\'er's $V$} & \textbf{Effect Size} \\
+        \midrule
+        \texttt{sex} vs \texttt{survived}      & 891 & 263.05 & 1 & $3.71 \times 10^{-59}$ & 0.543 & Large \\
+        \texttt{pclass} vs \texttt{survived}   & 891 & 102.89 & 2 & $4.55 \times 10^{-23}$ & 0.340 & Moderate \\
+        \texttt{embarked} vs \texttt{survived} & 889 &  26.49 & 2 & $1.77 \times 10^{-6}$  & 0.173 & Weak \\
+        \texttt{sex} vs \texttt{pclass}        & 891 &  16.97 & 2 & $2.06 \times 10^{-4}$  & 0.138 & Weak \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Observed Counts and Conditional Row Proportions for Titanic Survival Pairs}
+    \label{tab:titanic-props}
+    \small
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular}{@{}llccc@{}}
+        \toprule
+        \textbf{Variable} & \textbf{Category} & \textbf{Did Not Survive (0)} & \textbf{Survived (1)} & \textbf{Row Total} \\
+        \midrule
+        \texttt{sex}      & Female &  81 (25.8\%) & 233 (74.2\%) & 314 \\
+                          & Male   & 468 (81.1\%) & 109 (18.9\%) & 577 \\
+        \midrule
+        \texttt{pclass}   & 1st Class &  80 (37.0\%) & 136 (63.0\%) & 216 \\
+                          & 2nd Class &  97 (52.7\%) &  87 (47.3\%) & 184 \\
+                          & 3rd Class & 372 (75.8\%) & 119 (24.2\%) & 491 \\
+        \midrule
+        \texttt{embarked} & C (Cherbourg)   &  75 (44.6\%) &  93 (55.4\%) & 168 \\
+                          & Q (Queenstown)  &  47 (61.0\%) &  30 (39.0\%) &  77 \\
+                          & S (Southampton) & 427 (66.3\%) & 217 (33.7\%) & 644 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+In the fourth pair (\texttt{sex vs pclass}), female passengers were split across 1st class (94, 29.9\%), 2nd class (76, 24.2\%), and 3rd class (144, 45.9\%). Male passengers had a higher share in 3rd class (347, 60.1\%), with 122 (21.1\%) in 1st class and 108 (18.7\%) in 2nd class. Across all four Titanic tables, the smallest expected cell count was $29.45$ (for \texttt{embarked=Q, survived=1}), so every table met the expected-frequency requirement of at least 5.
+
+Figure~\ref{fig:titanic-props} plots the row proportions from the four Titanic contingency tables, and Figure~\ref{fig:cramerv-compare} compares Cram\'er's~$V$ across all five tests carried out in Lab~5.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{report_assets/titanic_association_proportions.png}
+    \caption{Row proportions (\%) from the four Titanic contingency tables computed in \texttt{lab\_5.ipynb}.}
+    \label{fig:titanic-props}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.88\textwidth]{report_assets/cramers_v_comparison.png}
+    \caption{Cram\'er's~$V$ effect sizes across all five Chi-square tests run in Lab~5.}
+    \label{fig:cramerv-compare}
+\end{figure}
+
+\subsection{Console Output}
+
+Running \texttt{lab\_5.ipynb} from start to finish produced the following console output:
+
+\begin{lstlisting}[style=output]
+Preference   A   B          Preference    A    B
+Gender                      Gender
+Female      15  35          Female      0.3  0.7
+Male        30  20          Male        0.6  0.4
+
+chi2=9.091,df=1,p=0.0026
+[[22.5 27.5]
+ [22.5 27.5]]
+cramer' v=0.302
+
+=== sex vs survived ===
+chi2=263.05, dof=1, p=3.71e-59, Cramer's V=0.543
+Expected: [[193.47, 120.53], [355.53, 221.47]]
+
+=== pclass vs survived ===
+chi2=102.89, dof=2, p=4.55e-23, Cramer's V=0.340
+Expected: [[133.09, 82.91], [113.37, 70.63], [302.54, 188.46]]
+
+=== embarked vs survived ===
+chi2=26.49, dof=2, p=1.77e-06, Cramer's V=0.173
+Expected: [[103.75, 64.25], [47.55, 29.45], [397.70, 246.30]]
+
+=== sex vs pclass ===
+chi2=16.97, dof=2, p=0.000206, Cramer's V=0.138
+Expected: [[76.12, 64.84, 173.03], [139.88, 119.16, 317.97]]
+\end{lstlisting}
+
+\subsection{Discussion and Limitations}
+
+All four Titanic tests produced $p$-values below $0.001$, yet looking at Cram\'er's~$V$ shows a large difference in practical strength. Passenger sex has the strongest link to survival ($V = 0.543$): 74.2\% of female passengers survived compared to 18.9\% of male passengers, which matches the historical ``women and children first'' evacuation rule. Ticket class also shows a clear moderate association ($V = 0.340$), with survival dropping from 63.0\% in 1st class to 47.3\% in 2nd class and 24.2\% in 3rd class.
+
+In contrast, \texttt{embarked vs survived} ($V = 0.173$) and \texttt{sex vs pclass} ($V = 0.138$) are weak associations even though their $p$-values are very small. With $n = 891$ rows, even small differences become statistically significant. The higher survival rate for Cherbourg passengers (55.4\% vs.\ 33.7\% at Southampton) also cannot be read as a direct effect of the boarding port; a larger share of Cherbourg passengers traveled in 1st class, so passenger class confounds the relationship.
+
+Two practical details in the notebook are also worth noting. First, \texttt{pd.crosstab()} drops missing entries by default, so \texttt{embarked vs survived} used $n = 889$ complete rows rather than all 891 passengers. Second, although the \texttt{tips} dataset was loaded and previewed in Cell~4, only the Titanic pairs were passed to the Chi-square loop.
+
+% ------------------------------------------------------------------------------
+% SECTION 7: CONCLUSION
+% ------------------------------------------------------------------------------
+\section{Conclusion}
+
+In this lab, we practiced testing associations between categorical variables using contingency tables, Pearson's Chi-square test of independence, and Cram\'er's~$V$. In the 100-row product preference example, gender and product choice showed a statistically significant, moderate association ($\chi^2 = 9.091$, $p = 0.0026$, $V = 0.302$), with men preferring Product~A and women preferring Product~B.
+
+Applying the same steps to the Titanic dataset showed why effect size must be reported alongside $p$-values. Passenger sex ($V = 0.543$) and ticket class ($V = 0.340$) were strongly linked to survival, while embarkation port ($V = 0.173$) and sex versus class ($V = 0.138$) were weak despite having $p < 0.001$. Checking row proportions, expected counts, Cram\'er's~$V$, and possible confounding variables leads to much more accurate conclusions than relying on $p$-values alone.
+
+\end{document}

@@ -80,6 +80,19 @@ Topics covered:
 
 **Folder:** [`Lab_4/`](Lab_4/) | **Documentation:** [`Lab_4/README.md`](Lab_4/README.md) | **Notebook:** [`Lab_4/lab_4.ipynb`](Lab_4/lab_4.ipynb) | **Report:** [`Lab_Report_04_Correlation_Analysis_and_Visualization.pdf`](Lab_4/Lab_Report_04_Correlation_Analysis_and_Visualization.pdf)
 
+### Lab 5 – Categorical Association Analysis (Chi-Square & Cramér's V)
+
+**Objective:** Evaluate associations between categorical variables using contingency tables, Pearson's Chi-square test of independence, Cramér's $V$ effect size, and stacked proportion charts.
+
+Topics covered:
+
+- Building observed contingency tables and row-wise conditional proportions using `pd.crosstab()`.
+- Testing independence between gender and product preference ($n = 100$, $\chi^2 = 9.091$, $p = 0.0026$, Cramér's $V = 0.302$) and visualizing results with a stacked bar chart.
+- Previewing Seaborn's `titanic` and `tips` datasets and running automated Chi-square tests across four Titanic pairs (`sex vs survived`, `pclass vs survived`, `embarked vs survived`, `sex vs pclass`).
+- Comparing statistical significance ($p$-values) against practical effect sizes (Cramér's $V$, ranging from `0.138` to `0.543`) and checking expected-frequency assumptions.
+
+**Folder:** [`Lab_5/`](Lab_5/) | **Documentation:** [`Lab_5/README/README.md`](Lab_5/README/README.md) ([`Lab_5/README.md`](Lab_5/README.md)) | **Notebook:** [`Lab_5/lab_5.ipynb`](Lab_5/lab_5.ipynb) | **Report:** [`Lab_Report_05_Categorical_Association_Analysis.pdf`](Lab_5/Lab_Report_05_Categorical_Association_Analysis.pdf)
+
 ---
 
 ## 🛠️ Technologies Used
@@ -92,7 +105,7 @@ Topics covered:
 | Matplotlib       | Data visualization                          |
 | Seaborn          | Statistical data visualization              |
 | scikit-learn     | Categorical encoding and feature scaling    |
-| SciPy            | Statistical correlation tests                |
+| SciPy            | Statistical correlation and Chi-square tests |
 | Jupyter Notebook | Interactive coding and experimentation      |
 | Google Colab     | Cloud-based notebook execution              |
 | LaTeX            | Formatted academic lab reports (`main.tex`) |
@@ -184,6 +197,15 @@ DSA_Lab_Work/
 │   ├── lab_4.ipynb
 │   ├── Lab_4_Report.tex
 │   ├── Lab_Report_04_Correlation_Analysis_and_Visualization.pdf
+│   ├── report_assets/
+│   └── README.md
+├── Lab_5/
+│   ├── lab_5.ipynb
+│   ├── Lab_5_Report.tex
+│   ├── Lab_Report_05_Categorical_Association_Analysis.pdf
+│   ├── README/
+│   │   └── README.md
+│   ├── report_assets/
 │   └── README.md
 ├── README.md
 ├── LICENSE
